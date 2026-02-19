@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You My Love 🌹</title>
+<style>
+/* ---------- GENERAL ---------- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #1a0010, #000);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* ---------- TITLE ---------- */
+.title {
+    font-size: 36px;
+    margin-bottom: 60px;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4da6; }
+    to { text-shadow: 0 0 40px #ff6699; }
+}
+
+/* ---------- ROSE ---------- */
+.rose { position: relative; width: 220px; height: 320px; margin: auto; }
+.stem { position: absolute; bottom: 0; left: 105px; width: 10px; height: 180px; background: linear-gradient(to bottom, #1f7a1f, #0b3d0b); }
+.petal { position: absolute; width: 130px; height: 130px; background: radial-gradient(circle at 30% 30%, #ff4d6d, #800020); border-radius: 50%; opacity: 0; transform: scale(0); animation: bloom 1.5s forwards ease-in-out; }
+.p1 { top: 20px; left: 45px; animation-delay: 0.5s; }
+.p2 { top: 45px; left: 15px; animation-delay: 1s; }
+.p3 { top: 45px; right: 15px; animation-delay: 1.5s; }
+.p4 { top: 75px; left: 35px; animation-delay: 2s; }
+.p5 { top: 75px; right: 35px; animation-delay: 2.5s; }
+.center { position: absolute; top: 75px; left: 70px; width: 80px; height: 80px; background: radial-gradient(circle, #b3003c, #400010); border-radius: 50%; opacity: 0; animation: bloom 1.5s forwards; animation-delay: 3s; }
+
+@keyframes bloom { to { opacity: 1; transform: scale(1); } }
+
+/* ---------- YEAR SELECTION ---------- */
+.question { margin-top: 60px; animation: fadeIn 2s forwards; }
+.hidden { display: none; }
+
+button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 18px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover { transform: scale(1.1); }
+
+/* ---------- PHOTOS ---------- */
+.photos-section { padding: 60px 5%; }
+.photo-title { margin-bottom: 40px; font-size: 32px; }
+
+.gallery { display: flex; flex-direction: column; gap: 70px; }
+
+.photo-slide {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(60px);
+    gap: 40px;
+}
+
+.photo-slide.left { flex-direction: row; }
+.photo-slide.right { flex-direction: row-reverse; }
+
+.photo-wrapper { position: relative; cursor: pointer; }
+
+.photo-slide img {
+    width: 500px;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.photo-slide img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 25px 60px rgba(255, 0, 100, 0.7);
+}
+
+.photo-text {
+    max-width: 600px;
+    text-align: left;
+    background: rgba(255,0,100,0.25);
+    padding: 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+}
+
+.photo-text h3 { margin: 0 0 12px; font-size: 28px; color: #ffccd9; }
+.photo-text p { margin: 0; font-size: 20px; line-height: 1.6; }
+
+@media (max-width: 1024px) {
+    .photo-slide { flex-direction: column !important; gap: 30px; }
+    .photo-slide img { width: 80%; height: 450px; }
+    .photo-text { text-align: center; max-width: 90%; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- FULLSCREEN IMAGE ---------- */
+#fullscreenOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    cursor: pointer;
+}
+
+#fullscreenOverlay img {
+    max-width: 95%;
+    max-height: 95%;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(255,0,100,0.9);
+}
+
+#fullscreenOverlay .closeBtn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 40px;
+    color: #ff4d6d;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+
+    <h1 class="title">For My Beautiful Love ❤️</h1>
+
+    <!-- ROSE -->
+    <div class="rose">
+        <div class="stem"></div>
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="center"></div>
+    </div>
+
+    <!-- YEAR SELECTION -->
+    <div id="yearSelection" class="question hidden">
+        <h2>Which year's memories would you like to see? 💕</h2>
+        <div id="yearButtons"></div>
+    </div>
+
+</div>
+
+<!-- PHOTOS -->
+<div id="photos" class="hidden photos-section">
+    <h2 class="photo-title">Our Beautiful Memories 💖</h2>
+    <div class="gallery" id="gallery"></div>
+    <div id="backButton" class="hidden" style="margin-top:40px;">
+        <button onclick="showYearSelection()">Back to Year Selection 🔄</button>
+    </div>
+</div>
+
+<!-- FULLSCREEN IMAGE OVERLAY -->
+<div id="fullscreenOverlay" onclick="closeFullscreen()">
+    <button class="closeBtn" onclick="closeFullscreen(event)">×</button>
+    <img id="fullscreenImg" src="">
+</div>
+
+<script>
+// --------- DATA --------- //
+const yearsData = {
+    "2022": [
+        { img: "2022/1.jpg", title: "Jan 18, 2022 🌸", text: "Hi lovee, this photos really means to me i thought my life is still the same as before, full of addiction and no goals in life wako kabalo og aha ko mo agi, then i saw u on plaza i thought it's gonna be normal day for me, but then God's plan is always systematic (well planned), I am so grateful having u, hehe right now, i just wanna say HAPPY HAPPY BIRTHDAY to my one and ONLY glygly, lovelove, mahall, ate gly, and my everything, u changed my life so much:>>>>" },
+        { img: "2022/2.jpg", title: "Thu, Apr 21, 2022 🌸", text: "lovelovee, do u remember this? this is the time nga first kauban tka mag pass og module Nakita gud nako unsa ka independent ka HAHAHAHA, pictureran pa nimong ans sa imong cm, heheh sorry pero imo mani birthday so i got u muna, that's our secret, hi mahall again, I just wanna say again and again d ako magsasawa sabihin sayo na mahal na mahal kita, u know that pictures matters to me a lot, why? abi gud nakog d ta maabot og 1 year AHAHAHA that time i dont see ur potential pa ur creativity also wapa nako nakita, happy gud kayko ana g md pa gani nako na g butngan² tuldok AAHAHHA, aypag buot kissan ka rn HAPPY BIRTHDAY LOVEE!" },
+        { img: "2022/3.jpg", title: "Sun, May 15, 2022 💖", text: "halaaaa, ka qtieee kalami mohilak, loveee kani nga picture grabig impact nis akoa life u break my curse on my birthday nga way event², ikaw pagud gagasto lovee thankful kayo ko to have u ayyyy, grabi ka qtipiee nato ani, love og mag ask ka why naa koy ingon ani aypag buot kay halugon gud tkaa lovee, i just wanna give u back what u gave to me, HAPPY HAPPY birthday loveee, thankyouuu kayo for having me as ur man:>>>   ---vinooy -- anoi" },
+        { img: "2022/4.jpg", title: "Sat, Jul 2, 2022 ✨", text: "mahall, this photo was my first gameee at playing liga, akoa g suot kato pa pula nga jersey, why i select this photo? it reallyyyssssss matttersss to me, grabi imong syagit syagitt dha g hatag nimo tanan support to make me happy then champs, HAHAHAH i did my best thats my prime e, niwang, d dali hangakon u really matters to me mahall, g himo gud ni nako to make u happy in ur birthday salamat gud kayo mahall sa tanan, sacrifices nimo nako mobawi rgud ko nimog iPhone 11 fully paid ----chin" },
+        { img: "2022/5.jpg", title: "Wed, Aug 24, 2022 🌷", text: "mahall, og na remember pani nimoo love gud diy ko nimo mao ni nga time nga first class nato duha ako g10 ikaw g12, lovee it's bring back memoriesss, abi gud nakog ig mag klase kay ma out of time ta kay ako lagi kanang mapul anon, pero kabalo ka sa imoha lahiii gud kaykaa:>>> i really really inloved with u guddd dams ayy, happy birthday lovee, i hope this gift will give u smileee" },
+        { img: "2022/6.jpg", title: "Wed, Aug 31, 2022 💞", text: "lovee hello, kani btw nga pic sulod ni syas top 100 nako nga pic natong duhaa fav kayo nako niii, grabii no time flies so fast we're just innocent trying to be better every single day, but now reality comes we need to think our future duha to get stableee, i just wanna say love dont pressure ur self and enjoy ur birthday todayyy iloveyouuuusomuch mahall!!<33" },
+        { img: "2022/7.jpg", title: "Fri, Sep 2, 2022 💓", text: "sa akoa akoa na remember lovee kani nga time is naa kay problemaa d lang nako ma recall then gkan kog skwelahan ani nga time wakay klasee that time, and we agreed to do some meetup sa city engineers then u hugg mee, that hug the feeling the heat of having u wasss verrryyyy wondefull bebebebe iloveyouuuu lovee, akoa lang gusto ipaabot nimog naa kay problema naa rkos imo likod, kay ikaw may mo face ana ikaw gud atubangan jokeeee, ----anoigay" },
+        { img: "2022/8.jpg", title: "Thu, Sep 8, 2022 🌹", text: "hii ate glyy, weeersss kilig yarn kani nga pic lovee is wala tay klase og naa niy clean up drivee, maypako naka recall then kani nga part is gapahuwayy ka nakooo lisod pd og sa uban :) kusionn gud ako imo pesss jokee, dgud taka kaya pasakita physically and mentally bebebeb kani nga mga message love gusto ko paabot lang nimo permii nga if ur tired come to vinoo para akoa dungagan imong kasuko AHAHAHAHAHA og ka stress mwaa mwaaa, loveu from -- vinoo" },
+        { img: "2022/9.jpg", title: "Tue, Sep 20, 2022", text: "lovee og ma remember pa nimo ni believed na kayko nimo AHAHHAAHHA kani nga time tong hungitan taka tka kay maulaww pakaa ka remember paka ani tong nga chismis tas uyab ni Walton tas nangagi silaaa, HAHAHA grabig kilig moments nato duhaa dri ang gusto ra nako ipaabot nimoo lovee nagkadugayy ta dapat mag spend time ghapon tag mga kilig moments love kay paspas kayng orass iloveyouuu!! happy birthdayyy lovee:>" },
+        { img: "2022/10.jpeg", title: "BEST PHOTO OF 2022 ❤️", text: "HII LOVEEE, KANI AKOA BESTT PHOTOO OF 2022, this is our firsttt dateeee so memorableee so many things happen this is the time nga nakuha gud kaayo nmo akoa loob, my choice is keep loving u everysinglee day kana nga time is wagud ko nabigo og laag tapulan bya unta kaykoo peroo grabii that timeee kabalo ka anang murag nakabuhi sa awlaa kay addict kaykog dulag dota tas moabot og kalitt akoa wifeyyy allrightt, i am so happy loveee that i chooseeee uuuuu palagiii!HAPPY BIRTHDAY :>>> ----- UR EVERYTHING" }
+    ],
+    "2023": [
+        { img: "2023/1.png", title: "Mon, Feb 13, 2023 💕", text: "Happy Birthday, my love. Every single day with you feels like a blessing, but today is extra special because it’s the day the most beautiful soul was born. You make my world brighter just by being in it, and I’m so grateful to call you mine. I hope this year brings you all the happiness you deserve. loveee kani ga pic why g include nako ni? lovee i dont know what to say but becoming one of your 18 roses is unreal:>> wko ga expect nga makauban ko nimos one of ur special day, kani is nag prepare pamo og imo g finalize imo 18 roses grabi sa kadaghan naibog nimo sa akoa gud ka napaingon ana mana basta inlove ang babae sa lalaki AHAHAHHA" },
+        { img: "2023/2.jpg", title: "Tue, Feb 14, 2023 🌸", text: "On your birthday, I just want to remind you how deeply I love you. You are my peace, my happiness, and my favorite person in the world. Thank you for loving me the way you do. I promise to always be here for you through everything. happy valentines again love, kani nga time is this is the first time i think nga g gaan takag flowers bsan mga chocolates ni this is my last money that day buy buying u that makes me happy and also u, seeing u smile is the best thing for me i want to live forever in your heart iloveyouuu, happy birthday love!" },
+        { img: "2023/3.jpg", title: "Fri, Feb 17, 2023 💖", text: "Happy Birthday to the girl who changed my life. You walked into my world and made everything more colorful and meaningful. I’m so proud of the person you are, and I can’t wait to see all the amazing things you’ll achieve this year. love g apil nako ni nga picture kay one of memorable moments ni natong duha i think this is the last time nga naay choi batchoy one of our fav resto and i am so happy to be with u that time iloveyouuuu lovee, and make ur day happy and livelife with full of happiness." },
+        { img: "2023/4.jpg", title: "Sun, Feb 19, 2023 ✨", text: "Today we celebrate you — your smile, your kindness, your strength, and your beautiful heart. I’m so lucky to experience life with someone as special as you. May your birthday be filled with love, laughter, and unforgettable memories. lovee this is your debut lets go back to the times AHAHHAHAHAHA with my message with full of love, that time i have the power to say to u happy birthday love, AHAHHAHA imo gud ko g badlong but i want everyone to know how much u mean to mee iloveyouuu loveeeeee, super super thankyou sa tanan lovelotss vinooy--" },
+        { img: "2023/5.jpeg", title: "Mon, Feb 27, 2023 🌷", text: "Happy Birthday, baby. I hope you know how much you mean to me. You are my safe place, my comfort, and my greatest adventure all at once. I’m so thankful for every hug, every laugh, and every moment we share. hii loveee i just want to include this legendary photo of us we both decide to film AHAHHAHA but the film is goneee, hays if mabalik palang aha na kaha to bsan ga away ta we manage to execute both of our rulesss grabi loveeeeee atoa experience ani artist yarnnn iloveyouuuu te glyglyyyy." },
+        { img: "2023/6.jpeg", title: "Tue, Feb 28, 2023 💞", text: "Every year you grow more beautiful, inside and out. I admire your determination, your softness, and your loving heart. I pray this year brings you closer to your dreams, and I’ll always support you every step of the way. at sinong makakalimot nito grabi kilig moment ani nga time look o i am so tinyyy paa not so big loveee maytaggg ang plano sa ginoo kitaa gudd i just want to Langi Langi sa imoha during mag sleep kooo iloveyouuu lovee time flies so fast but my love for u is always gonna be the same forever, happy birthday!" },
+        { img: "2023/7.jpg", title: "Fri, March 3, 2023 💓", text: "On your special day, I want you to feel as loved as you make me feel every single day. You deserve the world and more. Thank you for being my partner, my best friend, and my forever. lovee this is ittt one of the most amazing picture of all timeee this is ittt pancitt this is our first anniversary one of the most special moment in our lifeeee hehehe g advance pa nato kay sabado pagkaugma d ta kalakaw heheheh grabii ka qtttttt wko ga expect gud nga maabot ta ani rn hapit nata mag 4 years and foreverrr na thiss iloveyouuuu mahall, happy birthday!!" },
+        { img: "2023/2023-8.jpg", title: "Mon, May 15, 2023 🌹", text: "Happy Birthday to the queen of my heart. Your love has made me a better person, and I’ll forever be grateful for you. I hope today reminds you how special and irreplaceable you are. lovee this is the first time i received this kind of gift is gbutang nako ni syas year 2023 because your efforts matters to me every single time u giveee iloveyouuu my lovelove my bebebebeb and happy happy birthdayyy!" },
+        { img: "2023/9.webp", title: "Tue, Jun 20, 2023 💌", text: "My love, today is about celebrating the amazing woman you are. Your laugh is my favorite sound, and your smile is my favorite sight. I’m blessed to walk beside you in this journey called life. lovee this is the first time nagtudlo ta and one of the best of 2023 ni sya it is a one life experienceee kauban ka mag tudlo bsan sige tag away usahay AHAHAHDHAHAH makamingaw naay kwarta dbaa butt kidding aside this is the time thattt we becomes champion and na famous sa natio tang duha AHAHAHA combination nga trainor gwapo og gwapa djokee mayo motudlo diyy AHAHHAHA time flies so fast" },
+        { img: "2023/7.jpg", title: "BEST PHOTO OF 2023 ❤️", text: "naa pabay molabaw sa first anniversary nato love? dba walaa this is our best photo of 2023 full of happiness we're just kids trying to be better dont know how to face the future but u can see now that we are planning trying our best to be the best AHAHAHAH way lain pa molabaw anang atoang first anniv grabi nako Busoga ana and i can say that that memories will forever in my heart loveee i just wanna say lovee that even your 21 ur still my baby:))) i am always here to guide u to teach u everything u need to know dont say ur independent because u need me lagiii ha! happy birthday mahall i dont wanna cry to my message with u the best!<33" }
+    ],
+    "2024": [
+        { img: "2024/1.jpg", title: "Mon, Jan 22, 2024 💕", text: "Happy Birthday, sweetheart. No matter what happens in life, I promise to stand by your side. You are my happiness, and I’ll do everything I can to make you feel cherished not just today, but every day. lovee i will start on this day fiesta this photos reminds me of how beautiful January is, nang laag ta spend time and specially nag enjoy kayo ta dri dapita happy birthday lovee and iloveyouuu!" },
+        { img: "2024/2.webp", title: "Mon, Feb 19, 2024 🌸", text: "I’m so thankful that the universe brought you into my life. You are the most precious gift I could ever ask for. On your birthday, I wish you endless joy, success, and love. Happy Happy birthday loveee kani nga time is i have no money and dko kapalit og real fresh flowers or flowers banaa lovee but u made my day so wonderful buy appreciating my simple effort og happy kayo ko kay nalipay rakas gift nako iloveyouuu mwaaa mwaaa imisssuu!" },
+        { img: "2024/3.jpeg", title: "Fri, Feb 23, 2024 💖", text: "One of my special day awarded to be with honors and kabalo ka lovee imo gd ko g feel special that time by attending kay wala si mama og si papa and i am so happy that day lovee g include lang nako na because i want u to be happy iloveyouuuuu!Happy Birthday, my love. You inspire me to be better every day. Your strength and kindness amaze me, and I feel so lucky to love someone as incredible as you."},
+        { img: "2024/4.jpg", title: "Fri, Mar 8, 2024 ✨", text: "g extend pa nato atoa celebration kay nag conflict sa atoa chedule but this celeb is i will cherish this the rest of my life at sinong makakalimot AAHHAHAh 2nd anniversary and i just want to say iloveyouuuu my dear loveloveee, thankyouuu kaayo for existing in this world u made my life more colorful and wonderful by giving me another change to proved how much i loved you!!!Today we celebrate the most important person in my world. I hope your day is filled with surprises, laughter, and all your favorite things. You deserve nothing less. loveuuuu ---chin" },
+        { img: "2024/5.jpg", title: "Fri, Apr 5, 2024 🌷", text: "Your birthday reminds me how grateful I am that you were born. Without you, my life wouldn’t be the same. Thank you for filling my days with love and warmth. hi loveee kani nga day remember AHAHHAHAH were just playing and eating all the time ay wait ako ra diy gadula kay ikaw ga tan aw man guro ka drig drama or ambot basta naa kay g tan aw and i am so grateful lovee tag-as na kaayo akoa msg og pa balik balik ni nimo lovee basaha intawnn nii:>> because i made this gift to make u happy" },
+        { img: "2024/6.jpg", title: "Sun, Jun 9, 2024 💞", text: "hii love HAHHAHAHAHAHAHAHHAHAHAHAHAH grabi gud ning panghitaboa gahi kaayo kag ulo AHAHAHHAHAHHAHAHAHA mag tuman kay gusto makig palpalan pero awa resulta ulan hitabo AHAHAHHAHA galagot gud kayko this time pero pag abot sa babaw wala kay sige rakag katawa lami kayko, joke lami kayka kusion that time HAAHHAHAHA happy birthday gahig ulo!:> mweemweemwe" },
+        { img: "2024/7.jpg", title: "Fri, Aug 16,2024 💓", text: "hii loveee remember thiss dayyy nga nanglaag ta kauban akoaa cm AHAHHAHA katawa pata nila shang shang og pj AHAHAHAH nga ang love team nga wala gud nagdayon pinagtagpo pero d tinadhana i just want you to recall some memories of usss wag magmadala tumanda AHAHAHHA panahon is getting fasterrre hinay hinay langg happy birthday langlangg, enjoy ha You are not just my girlfriend; you are my best friend and my greatest blessing. I pray that this year brings you peace, growth, and all the happiness you give to others." },
+        { img: "2024/8.jpg", title: "Mon, Aug 12, 2024 🌹", text: "hii lovee if u rememberrr this nighttt grabi believed nagud kayko nmoo so lack of time ta da whole day and we both agreed to laag pagkagabiee first thing we do is ming adto tag minute burger to buy some burger alangan pd og lain foods dba then later that time ming dto tag boulevard to spend time halog halog og nag kiss simple lang but lifeee seems good that timeee hehehe mweee, talking each other ngani:>> Happy Birthday to the girl who owns my heart. I love the way you care, the way you dream, and the way you love. I’m excited to make more beautiful memories with you." },
+        { img: "2024/9.jpg", title: "Sun, Aug 18, 2024 💌", text: "On your special day, I want you to feel proud of yourself. You’ve grown so much, and I admire your courage and determination. I’m always here to support your dreams. Happy Birthday, my angel. May your life be filled with bright opportunities and beautiful surprises. I’ll always be here to celebrate every success with you. loveeee this day is full of happiness and money we're just running AHAHHAHAHAHAHAHHA pero puno og kwarta atoa bulsaaa lovee grabi nag enjoy kaayo ko aniii ayaw tawn kakapoy og basa ani loveee iloveyouuuu and happy happy birthday my lovee!!!" },
+        { img: "2024/10.jpg", title: "BEST PHOTO OF 2024 ❤️", text: "HII DAMSSS THIS IS MY BEST PHOTO OF 2025 SO FARRR WHY? BECAUSEE MURA NATAG GA DATEE G CAPSLOCK NAKO NI TO KNOWWW HOW PROUDD AND BLESSED I AM TO HAVEE U MY LOVEE HAPPY HAPPY BIRTHDAY OG I HOPE THIS MESSAGE WILL NOT JUST NORMAL MESSAGE FOR YOUUU ILOVEYOUUU LOVEE OG SORRY KAAYO IF USAHAY STRIKTO KO PARA RAPD NA NIMO E ILOVEYOUUUUU MAHALL!! MWAAA MWAAA HAPPY HAPPY BIRTHDAY You deserve all the love in the world today and always. I’m so lucky to wake up knowing you are mine. Thank you for choosing me every day." }
+    ],
+};
+
+// --------- INIT --------- //
+setTimeout(() => {
+    document.getElementById("yearSelection").classList.remove("hidden");
+    const yearButtons = document.getElementById("yearButtons");
+    Object.keys(yearsData).forEach(year => {
+        const btn = document.createElement("button");
+        btn.textContent = year;
+        btn.onclick = () => showPhotos(year);
+        yearButtons.appendChild(btn);
+    });
+}, 4000);
+
+// --------- FUNCTIONS --------- //
+function showPhotos(year) {
+    const gallery = document.getElementById("gallery");
+    gallery.innerHTML = "";
+
+    const slides = yearsData[year];
+    slides.forEach((slide, index) => {
+        const div = document.createElement("div");
+        div.className = "photo-slide " + (index % 2 === 0 ? "left" : "right");
+        div.innerHTML = `
+            <div class="photo-wrapper">
+                <img src="${slide.img}" onclick="openFullscreen('${slide.img}')">
+                <div class="photo-text">
+                    <h3>${slide.title}</h3>
+                    <p>${slide.text}</p>
+                </div>
+            </div>
+        `;
+        gallery.appendChild(div);
+        setTimeout(() => { div.style.opacity = 1; div.style.transform = "translateY(0)"; }, index*500);
+    });
+
+    document.getElementById("photos").classList.remove("hidden");
+    document.getElementById("backButton").classList.remove("hidden");
+    document.getElementById("photos").scrollIntoView({ behavior: "smooth" });
+}
+
+function showYearSelection() {
+    document.getElementById("photos").classList.add("hidden");
+    document.getElementById("backButton").classList.add("hidden");
+    document.getElementById("yearSelection").classList.remove("hidden");
+}
+
+// ---------- FULLSCREEN FUNCTIONS ---------- //
+function openFullscreen(src) {
+    const overlay = document.getElementById("fullscreenOverlay");
+    const img = document.getElementById("fullscreenImg");
+    img.src = src;
+    overlay.style.display = "flex";
+}
+
+function closeFullscreen(e) {
+    if(e) e.stopPropagation(); // prevent closing twice
+    document.getElementById("fullscreenOverlay").style.display = "none";
+    document.getElementById("fullscreenImg").src = "";
+}
+</script>
+
+</body>
+</html>

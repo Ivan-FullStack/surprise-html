@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+<style>
+/* ---------- GENERAL RESET ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- BODY ---------- */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #1a0010, #000);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ---------- INTRO SECTION ---------- */
+#intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* ---------- TITLE ---------- */
+.big-text {
+    font-size: 2rem;
+    line-height: 1.4;
+    margin-bottom: 40px;
+}
+
+/* ---------- BUTTONS ---------- */
+#buttonArea {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* ---------- MESSAGES ---------- */
+#message, #hint {
+    font-size: 1rem;
+    margin-top: 10px;
+    word-wrap: break-word;
+}
+
+#hint {
+    font-weight: bold;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+    .big-text {
+        font-size: 1.5rem;
+    }
+
+    button {
+        font-size: 0.9rem;
+        padding: 12px 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<section id="intro" class="center">
+    <h1 class="big-text">
+        HAPPY BIRTHDAY LOVE MY ATE GLYGLY AND EVERYTHING <br>
+        I HOPE THIS MAKES U HAPPY 🎂❤️
+    </h1>
+
+    <div id="buttonArea">
+        <button onclick="continueAsk()">Continue ❤️</button>
+        <button id="noBtn" onclick="sayNo()">Not 😢</button>
+    </div>
+
+    <p id="message"></p>
+    <p id="hint" style="margin-top:20px;"></p>
+</section>
+
+<script>
+let clickCount = 0;
+let wrongAttempts = 0;
+
+const messages = [
+    "pls",
+    "pls na",
+    "pls ba",
+    "last nalang ka",
+    "sige na",
+    "pls dam",
+    "nge",
+    "sige naba",
+    "happy birthday",
+    "pls pls pls",
+    "mwa mwa"
+];
+
+function sayNo() {
+    const noBtn = document.getElementById("noBtn");
+
+    if (clickCount < messages.length) {
+        noBtn.innerText = messages[clickCount];
+        clickCount++;
+    } else {
+        noBtn.innerText = "mwa mwa";
+    }
+}
+
+function continueAsk() {
+    let password = prompt("Enter the password ❤️");
+
+    if (password === "IVANGWAPO1231") {
+        window.location.href = "rose.html";
+    } else {
+        wrongAttempts++;
+
+        if (wrongAttempts === 1) {
+            document.getElementById("hint").innerText =
+                "ang password naas luyo sa cellphone";
+        } else if (wrongAttempts === 2) {
+            document.getElementById("hint").innerText =
+                "Jokee:>> ang password naa sulod sa imong bag";
+        } else if (wrongAttempts === 3) {
+            document.getElementById("hint").innerText =
+                "ang password naa btw sa sapatos nako";
+        } else {
+            document.getElementById("hint").innerText =
+                "ang password naa btw sa butangan nakog tumbler";
+        }
+
+        alert("Tarunga pd AHAHAHHAHA 😢 try again.");
+    }
+}
+</script>
+
+</body>
+</html>
